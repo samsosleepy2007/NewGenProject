@@ -4,89 +4,32 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>เรทราคาแอดออน Sleepy</title>
-<meta name="claude:search" content="หน้าแสดงราคารับทำแอดออน Minecraft Bedrock ของร้าน Sleepy มีค่าแอดออน ราคาออปชั่นแบบใส่และไม่ใส่ช่องเกราะ อนิเมชั่น อาวุธ จูนแอดออน และค่าคิว พื้นสีเขียวน้ำทะเลเข้ม มีตัวละครบล็อกพร้อมป้ายราคา Price list, rate card.">
+<meta name="claude:search" content="หน้าแสดงราคารับทำแอดออน Minecraft Bedrock ของร้าน Sleepy แยกหมวด: เริ่มต้น ออปชั่น (ใส่/ไม่ใส่ช่องเกราะ) แปลงโมเดล อนิเมชั่น Custom อาวุธ จูน คิว พร้อมเครื่องคิดเลขสรุปราคาและคัดลอกสรุปส่งแชท ธีมมืดสีเทา Price list, rate card, price calculator.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=IBM+Plex+Sans+Thai:wght@400;600&display=swap">
-<style>
-:root{color-scheme:light dark;
---bg:light-dark(#fff,#0a2224);--ink:light-dark(#0d2f32,#e6f4f1);--soft:light-dark(#48666a,#a3c0bf);
---line:light-dark(#c4d9d6,#28494c);--tint:light-dark(#dcf3ec,#113437);--hot:light-dark(#c22738,#ff8a8f);
---deep:#0d4a4e;--head:"Chakra Petch","Noto Sans Thai",sans-serif}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:64px;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "IBM Plex Sans Thai","Noto Sans Thai",sans-serif;overflow-x:clip}
-nav,.band{padding-inline:max(5vw,16px)}
-.band{padding-block:clamp(36px,5vw,68px)}
-.in{max-width:1160px;margin:auto}
-h1,h2,h3,b,.price{font-family:var(--head);font-weight:700}
-h1{font-size:clamp(34px,5vw,52px);line-height:1.2;margin:0 0 12px;text-wrap:balance}
-h2{font-size:clamp(27px,3.4vw,36px);line-height:1.3;margin:0 0 8px}
-h3{font-size:21px;line-height:1.4;margin:0 0 6px}
-p{margin:0 0 12px;max-width:62ch}
-.soft,small{color:var(--soft)}
-small{display:block;font-size:14px;line-height:1.5}
-.price{flex:none;white-space:nowrap;font-size:20px;font-variant-numeric:tabular-nums}
-nav{position:sticky;top:0;z-index:2;background:#093b3e;color:#fff}
-nav .in{display:flex;gap:4px;overflow-x:auto}
-nav a{flex:none;color:inherit;text-decoration:none;padding:10px 12px;min-height:44px;font-size:15px}
-nav a:hover{text-decoration:underline;text-underline-offset:5px}
-a:focus-visible{outline:3px solid #ff8a8f;outline-offset:-3px}
-.hero{background:var(--deep);color:#fff;padding-block:clamp(24px,3vw,40px) 0}
-.hero .in{display:grid;grid-template-columns:1fr 1.1fr;gap:24px;align-items:center}
-.hero p{color:#d3ebe6}
-.base{display:flex;align-items:baseline;gap:12px;margin:18px 0 8px;font-family:var(--head);font-size:22px}
-.base strong{font-size:84px;line-height:1}
-.hero svg{display:block;width:100%;max-height:520px;align-self:end}
-.hero text{font:600 18px "IBM Plex Sans Thai","Noto Sans Thai",sans-serif;fill:#fff}
-.hero text.n{font:700 27px var(--head);fill:#ffc3c0}
-.tint{background:var(--tint)}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px)}
-ul{list-style:none;margin:12px 0 0;padding:0}
-li{display:flex;justify-content:space-between;align-items:baseline;gap:18px;padding:11px 0;border-top:1px solid var(--line)}
-.free .price{color:var(--hot)}
-.wrap{overflow-x:auto;margin-top:20px}
-table{border-collapse:collapse;width:100%}
-th,td{text-align:right;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
-th:first-child,td:first-child{text-align:left;padding-left:0;font-weight:400}
-thead th{font-family:var(--head);font-size:17px;line-height:1.4;border-bottom:3px solid var(--ink);vertical-align:bottom}
-td:nth-child(2),td:nth-child(3){width:25%}
-.up{color:var(--hot)}
-.new{display:inline-block;background:#c22738;color:#fff;font:700 13px/1.6 var(--head);padding:0 7px;margin-left:6px}
-.sum{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:16px 0;border-top:1px solid var(--line)}
-.sum i{font-style:normal;font-family:var(--head);font-weight:700;background:var(--deep);color:#fff;padding:4px 14px}
-.sum i.r{background:#c22738}
-.sum .price{margin-left:auto}
-.queue{background:var(--deep);color:#fff;--line:#397074;--soft:#c3dfda}
-.big{font:700 clamp(46px,7vw,76px)/1.15 var(--head);margin:0 0 8px}
-.no{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
-.no li{border:2px solid var(--hot);padding:6px 16px;font-family:var(--head);font-weight:700}
-.lid{animation:blink 4.5s infinite steps(1)}
-.sway{transform-box:fill-box;transform-origin:50% 100%;animation:sway 3s ease-in-out infinite alternate}
-.lock{transform-box:fill-box;transform-origin:50% 0;animation:sway 3.6s ease-in-out infinite alternate}
-@keyframes blink{0%,100%{opacity:0}92%{opacity:1}97%{opacity:0}}
-@keyframes sway{from{transform:rotate(-3deg)}to{transform:rotate(4deg)}}
-@media(prefers-reduced-motion:reduce){.lid,.sway,.lock{animation:none}.lid{opacity:0}html{scroll-behavior:auto}}
-@media(max-width:680px){.hero .in,.two{grid-template-columns:minmax(0,1fr)}.base strong{font-size:68px}thead th{font-size:15px}th,td{padding-inline:6px}}
-</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<nav aria-label="หมวดราคา"><div class="in">
-<a href="#start">เริ่มสั่ง</a><a href="#options">ออปชั่น</a><a href="#extra">แปลงโมเดล / อนิเมชั่น</a><a href="#weapon">อาวุธ</a><a href="#tune">จูน</a><a href="#queue">คิวและเวลา</a>
-</div></nav>
+<header class="top"><div class="in">
+<a class="brand silver" href="#home">Sleepy</a>
+<nav class="tabs" aria-label="หมวดราคา">
+<a href="#start">เริ่มต้น</a><a href="#options">ออปชั่น</a><a href="#extra">แปลงโมเดล · อนิเมชั่น</a><a href="#weapon">อาวุธ</a><a href="#tune">จูน</a><a href="#queue">คิวและเวลา</a>
+</nav>
+<a class="cta" href="#calc">คำนวณราคา</a>
+</div></header>
+
 <main>
-<header class="hero band"><div class="in">
+<div data-page="home"><section class="hero"><div class="in">
 <div>
-<h1>เรทราคา<br>แอดออน Sleepy</h1>
-<p>รับทำแอดออน Minecraft Bedrock เริ่มจากค่าแอดออน แล้วบวกเฉพาะออปชั่นที่อยากได้</p>
-<div class="base"><span>ค่าแอดออน</span><strong>20</strong><span>บาท</span></div>
-<p>ทำเสร็จใน 1-4 วัน นับจากวันที่โอน</p>
+<h1><span class="silver">เรทราคา</span><br>แอดออน Sleepy</h1>
+<p>รับทำแอดออน Minecraft Bedrock</p>
+<a class="cta" href="#calc">คำนวณราคา</a>
 </div>
-<svg viewBox="0 0 480 420" role="img" aria-label="ตัวละครบล็อกพร้อมราคาออปชั่นแบบใส่ช่องเกราะ: จงอยบนหัว 10 ตากระพริบ 25 ผมขยับ 45 ตาเรืองแสง 20 บาท">
-<circle cx="250" cy="215" r="190" fill="#17636a"/>
-<path d="M195 305h90v30h-90z" fill="#d99f80"/><path d="M140 420v-90h200v90z" fill="#c22738"/><path d="M340 330l28-20v110h-28z" fill="#8c1928"/>
-<path d="M180 330h3v90h-3zM297 330h3v90h-3z" fill="#8c1928"/>
+<svg viewBox="0 0 480 420" role="img" aria-label="ตัวละครบล็อกชี้ราคาออปชั่นแบบใส่ช่องเกราะ">
+<circle cx="250" cy="215" r="190" fill="#18181b" stroke="#27272a" stroke-width="2"/>
+<path d="M195 305h90v30h-90z" fill="#d99f80"/><path d="M140 420v-90h200v90z" fill="#3f3f46"/><path d="M340 330l28-20v110h-28z" fill="#27272a"/>
+<path d="M180 330h3v90h-3zM297 330h3v90h-3z" fill="#27272a"/>
 <path d="M210 330h60v20h-20v20h-20v-20h-20z" fill="#fff"/>
 <path d="M232 382h16v14h-16z" fill="#ffc3c0"/>
 <path d="M150 130l34-26h180l-34 26z" fill="#fff3dc"/>
@@ -101,61 +44,95 @@ td:nth-child(2),td:nth-child(3){width:25%}
 <g class="lock"><path d="M132 190h28v160h-28z" fill="#f4dfb4"/><path d="M132 310h28v40h-28z" fill="#d9bd92"/></g>
 <g class="lock"><path d="M320 190h28v160h-28z" fill="#f4dfb4"/><path d="M320 310h28v40h-28z" fill="#d9bd92"/></g>
 <g class="sway"><path d="M244 118V72h20V50h44v20h-22v22h-20v26z" fill="#f4dfb4"/><path d="M286 70h22v14h-22z" fill="#d9bd92"/></g>
-<g stroke="#fff" stroke-width="2" fill="none"><path d="M100 62h140M92 242h76M388 332h-44M388 200h-34L300 238"/></g>
-<text x="8" y="46">จงอยบนหัว</text><text class="n" x="8" y="78">10</text>
-<text x="8" y="226">ตากระพริบ</text><text class="n" x="8" y="258">25</text>
-<text x="472" y="184" text-anchor="end">ตาเรืองแสง</text><text class="n" x="472" y="216" text-anchor="end">20</text>
-<text x="472" y="318" text-anchor="end">ผมขยับ</text><text class="n" x="472" y="350" text-anchor="end">45</text>
+<g stroke="#71717a" stroke-width="2" fill="none"><path d="M100 62h140M92 242h76M388 332h-44M388 200h-34L300 238"/></g>
+<text x="8" y="46">จงอยบนหัว</text><text class="n" x="8" y="78" data-price="beak">10</text>
+<text x="8" y="226">ตากระพริบ</text><text class="n" x="8" y="258" data-price="blink">25</text>
+<text x="472" y="184" text-anchor="end">ตาเรืองแสง</text><text class="n" x="472" y="216" text-anchor="end" data-price="glow">20</text>
+<text x="472" y="318" text-anchor="end">ผมขยับ</text><text class="n" x="472" y="350" text-anchor="end" data-price="hair">45</text>
 </svg>
-</div></header>
+</div></section>
+<div class="in"><div class="tiles"><a class="tile" href="#start"><span class="ico"><svg viewBox="0 0 24 24"><path d="M9 4h6l1 2h3v14H5V6h3z M9 12l2 2 4-4"/></svg></span><span><b>เริ่มต้น</b><small>ของที่ต้องส่ง · ของฟรี</small></span><span class="go" aria-hidden="true">›</span></a><a class="tile" href="#options"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/></svg></span><span><b>ราคาออปชั่น</b><small>ใส่ / ไม่ใส่ช่องเกราะ</small></span><span class="go" aria-hidden="true">›</span></a><a class="tile" href="#extra"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 2l9 5v10l-9 5-9-5V7z M3 7l9 5 9-5M12 12v10"/></svg></span><span><b>แปลงโมเดล · อนิเมชั่น</b><small>Custom</small></span><span class="go" aria-hidden="true">›</span></a><a class="tile" href="#weapon"><span class="ico"><svg viewBox="0 0 24 24"><path d="M14 4h6v6l-9 9-3 1 1-3z M5 19l3-3"/></svg></span><span><b>อาวุธ</b><small>บัฟ ดีบัฟ มือซ้าย</small></span><span class="go" aria-hidden="true">›</span></a><a class="tile" href="#tune"><span class="ico"><svg viewBox="0 0 24 24"><path d="M8 7h8M8 17h8 M3 7a2 2 0 1 0 4 0a2 2 0 1 0-4 0 M17 17a2 2 0 1 0 4 0a2 2 0 1 0-4 0"/></svg></span><span><b>จูนแอดออน</b><small>รวมแอดออน</small></span><span class="go" aria-hidden="true">›</span></a><a class="tile" href="#queue"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18 M12 7v5l3 2"/></svg></span><span><b>คิวและเวลา</b><small>1–4 วัน · งานเร่ง</small></span><span class="go" aria-hidden="true">›</span></a><a class="tile" href="#calc"><span class="ico"><svg viewBox="0 0 24 24"><path d="M5 3h14v18H5z M8 7h8"/></svg></span><span><b>คำนวณราคา</b><small>สรุปราคาอัตโนมัติ</small></span><span class="go" aria-hidden="true">›</span></a></div></div></div>
 
-<section class="band tint" id="start"><div class="in two">
-<div><h2>เตรียมมาทุกครั้ง</h2><p class="soft">ส่งมาครบตั้งแต่แรก งานจะเร็วขึ้น</p>
-<ul><li>สกิน หรือ textures</li><li>ไฟล์โมเดล geo (geometry) หรือ bbmodel</li><li>ชื่อแอดออน</li><li>ช่องที่จะใส่</li></ul></div>
-<div><h2>ฟรี และบริการพื้นฐาน</h2><p class="soft">ราคาเป็นบาททั้งหมด</p>
-<ul class="free"><li>ล็อค Xbox / ปลด Xbox <span class="price">ฟรี</span></li><li>เพิ่มยา <span class="price">ฟรี</span></li><li>ใส่ได้ทุกช่อง <span class="price">ฟรี</span></li><li>ทำแบบไม่ใส่ช่องเกราะ <span class="price">ฟรี</span></li><li>แก้งาน (ตั๋วยังไม่ปิด) <span class="price">ฟรี</span></li></ul>
-<ul style="margin:0"><li>แก้งานหลังวันที่เสร็จ <span class="price">10</span></li><li>ระบบ UI <span class="price">10</span></li><li><span>ทำสีหน้า<small>มีสีหน้ามาเอง</small></span><span>จ่ายแค่ค่าแอดออน</span></li></ul></div>
+<section class="sec" id="start" data-page="start"><div class="in">
+<a class="back" href="#home">‹ หน้าแรก</a>
+<div class="sec-h" style="margin-top:18px"><span class="ico"><svg viewBox="0 0 24 24"><path d="M9 4h6l1 2h3v14H5V6h3z"/><path d="M9 12l2 2 4-4"/></svg></span><div><h2>เริ่มต้น</h2></div></div>
+<div class="grid">
+<div class="card"><h3>เตรียมมาทุกครั้ง</h3>
+<ul class="rows"><li>สกิน หรือ textures</li><li>ไฟล์โมเดล geo (geometry) หรือ bbmodel</li><li>ชื่อแอดออน</li><li>ช่องที่จะใส่</li></ul></div>
+<div class="card"><h3>ฟรี</h3>
+<ul class="rows"><li>ล็อค Xbox / ปลด Xbox <span class="price free">ฟรี</span></li><li>เพิ่มยา <span class="price free">ฟรี</span></li><li>ใส่ได้ทุกช่อง <span class="price free">ฟรี</span></li><li>แก้งาน (ตั๋วยังไม่ปิด) <span class="price free">ฟรี</span></li></ul></div>
+<div class="card"><h3>บริการพื้นฐาน</h3>
+<ul class="rows"><li><span>ค่าแอดออน<small>ใส่ช่องเกราะ</small></span><span class="price" data-price="base">20</span></li><li><span>ค่าแอดออน<small>ไม่ใส่ช่องเกราะ</small></span><span class="price free" data-price="base:1">ฟรี</span></li><li>ระบบ UI <span class="price" data-price="ui">10</span></li><li><span>ทำสีหน้า<small>มีสีหน้ามาเอง</small></span><span class="price">จ่ายแค่ค่าแอดออน</span></li></ul></div>
+</div>
 </div></section>
 
-<section class="band" id="options"><div class="in">
-<h2>ราคาออปชั่น</h2><p class="soft">บวกเพิ่มจากค่าแอดออน บางออปชั่นแบบไม่ใส่ช่องเกราะราคาสูงกว่า (ตัวเลขสีแดง)</p>
-<div class="wrap"><table>
-<thead><tr><th scope="col">ออปชั่น</th><th scope="col">ใส่ช่องเกราะ</th><th scope="col">ไม่ใส่ช่องเกราะ</th></tr></thead>
-<tbody>
-<tr><th scope="row">หัวสมูท</th><td class="price">25</td><td class="price">25</td></tr>
-<tr><th scope="row">ตากระพริบ</th><td class="price">25</td><td class="price up">30</td></tr>
-<tr><th scope="row">ตาเรืองแสง<small>ใส่ช่องเกราะ: เลือกได้ว่าให้อะไรเรืองแสง และเปิดปิดได้ (ต้องสั่ง UI)</small><small>ไม่ใส่ช่องเกราะ: กำหนดจุดอื่นได้ จุดละ 20</small></th><td class="price">20</td><td class="price">20</td></tr>
-<tr><th scope="row">จงอยบนหัว</th><td class="price">10</td><td class="price up">20</td></tr>
-<tr><th scope="row">ผมขยับ / ผมฟิสิกส์<small>ไม่ใส่ช่องเกราะ: มากกว่า 1 ชิ้น เพิ่มชิ้นละ 25</small></th><td class="price">45</td><td class="price">45</td></tr>
-<tr><th scope="row">ฟิสิกส์ชิ้นอื่น เล็ก-กลาง</th><td class="price">25</td><td class="price">25</td></tr>
-<tr><th scope="row">ฟิสิกส์ชิ้นอื่น ใหญ่</th><td class="price">45</td><td class="price">45</td></tr>
-<tr><th scope="row">หน้าอกเด้ง<small>ต้องมีโมเดลมาเอง</small></th><td class="price">25</td><td class="price">25</td></tr>
-<tr><th scope="row">เปิดปิดฟิสิกส์ได้ <span class="new">ใหม่</span></th><td class="price">35</td><td class="price">35</td></tr>
-<tr><th scope="row">เปิดปิดหัวสมูทได้ <span class="new">ใหม่</span></th><td class="price">15</td><td class="price">15</td></tr>
-</tbody></table></div>
+<section class="sec" id="options" data-page="options"><div class="in">
+<a class="back" href="#home">‹ หน้าแรก</a>
+<div class="sec-h" style="margin-top:18px"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></span><div><h2>ราคาออปชั่น</h2></div></div>
+<div class="seg" id="optSeg" data-v="0"><span class="knob"></span><button type="button" aria-pressed="true" data-v="0">ใส่ช่องเกราะ</button><button type="button" aria-pressed="false" data-v="1">ไม่ใส่ช่องเกราะ</button></div>
+<div class="card" style="margin-top:14px"><ul class="rows" id="optList"></ul></div>
+
 </div></section>
 
-<section class="band tint" id="extra"><div class="in two">
-<div><h2>แปลงโมเดลและอนิเมชั่น</h2>
-<ul><li><span>แปลงเป็น Bedrock<small>จาก Figura, skin Java หรือ textures แยกมา ราคาตามความยากง่าย</small></span><span class="price">30+</span></li><li>อนิเมชั่นเสริม ง่าย <span class="price">20+</span></li><li>อนิเมชั่นเสริม ปานกลาง <span class="price">50+</span></li><li>อนิเมชั่นเสริม ยาก <span class="price">100+</span></li></ul></div>
-<div><h2>แอดออน Custom</h2>
-<ul><li>ราคาเริ่มต้น <span class="price">50</span></li><li><span>ที่เคยทำ: ระบบการบิน<small>กำหนดได้ว่าอยากให้บินแบบไหน เช่น ย่อแล้วบิน หรือมองข้างบนเข้าโหมดบิน</small></span></li></ul><p class="soft">อยากได้นอกเหนือจากนี้ สอบถามได้</p></div>
+<section class="sec" id="extra" data-page="extra"><div class="in">
+<a class="back" href="#home">‹ หน้าแรก</a>
+<div class="sec-h" style="margin-top:18px"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg></span><div><h2>แปลงโมเดล · อนิเมชั่น · Custom</h2></div></div>
+<div class="grid">
+<div class="card"><h3>แปลงโมเดล</h3><ul class="rows"><li><span>แปลงเป็น Bedrock<small>Figura · skin Java · textures</small></span><span class="price" data-price="conv" data-suffix="+">30+</span></li></ul></div>
+<div class="card"><h3>อนิเมชั่นเสริม</h3><ul class="rows"><li>ง่าย <span class="price" data-price="anE" data-suffix="+">20+</span></li><li>ปานกลาง <span class="price" data-price="anM" data-suffix="+">50+</span></li><li>ยาก <span class="price" data-price="anH" data-suffix="+">100+</span></li></ul></div>
+<div class="card"><h3>แอดออน Custom</h3><ul class="rows"><li>ราคาเริ่มต้น <span class="price" data-price="custom" data-suffix="+">50+</span></li><li>ตัวอย่าง: ระบบการบิน</li></ul></div>
+</div>
 </div></section>
 
-<section class="band"><div class="in two">
-<div id="weapon"><h2>อาวุธ</h2>
-<ul><li>ราคาเริ่มต้น <span class="price">20</span></li><li class="free">กำหนดดาเมจ <span class="price">ฟรี</span></li><li>ถือแล้วได้บัฟ / ตีแล้วติดดีบัฟ <span class="price">อย่างละ 5</span></li><li>อนิเมชั่นถือ เริ่มต้น <span class="price">50</span></li><li><span>เก็บอาวุธไว้มือซ้าย โชว์โมเดลได้<small>กำหนดตำแหน่งได้ ทำแบบไม่ใส่มือซ้ายก็ได้ แต่จะใช้ player.json และจำเป็นต้องจูน</small></span><span class="price">20</span></li><li>ฟังก์ชันเสริม เริ่มต้น <span class="price">50</span></li></ul></div>
-<div id="tune"><h2>จูนแอดออนให้ใช้ด้วยกัน</h2><p class="soft">แอดออนละ 30 บาท</p>
-<div class="sum"><i>A</i>+<i>B</i>=<i class="r">AB</i><span class="price">30</span><small style="width:100%">นับเป็น 1 แอดออน</small></div>
-<div class="sum"><i>A</i>+<i>B</i>+<i>C</i>=<i class="r">ABC</i><span class="price">60</span><small style="width:100%">นับเป็น 2 แอดออน</small></div>
-<h3 style="margin-top:28px">ไม่รับทำ</h3><ul class="no"><li>พลัง</li><li>สกิล</li><li>ปืน</li><li>เวทมนตร์</li><li>JSON UI</li></ul></div>
+<section class="sec" id="weapon" data-page="weapon"><div class="in">
+<a class="back" href="#home">‹ หน้าแรก</a>
+<div class="sec-h" style="margin-top:18px"><span class="ico"><svg viewBox="0 0 24 24"><path d="M14 4h6v6l-9 9-3 1 1-3z"/><path d="M5 19l3-3"/></svg></span><div><h2>อาวุธ</h2></div></div>
+<div class="card"><ul class="rows"><li>ราคาเริ่มต้น <span class="price" data-price="wpn">20</span></li><li>กำหนดดาเมจ <span class="price free">ฟรี</span></li><li>ถือแล้วได้บัฟ / ตีแล้วติดดีบัฟ <span class="price" data-price="buff" data-prefix="อย่างละ ">อย่างละ 5</span></li><li>อนิเมชั่นถือ <span class="price" data-price="hold" data-suffix="+">50+</span></li><li><span>เก็บอาวุธไว้มือซ้าย โชว์โมเดลได้</span><span class="price" data-price="left">20</span></li><li>ฟังก์ชันเสริม <span class="price" data-price="func" data-suffix="+">50+</span></li></ul></div>
 </div></section>
 
-<section class="band queue" id="queue"><div class="in two">
-<div><h2>ระยะเวลาทำ</h2><p class="big">1-4 วัน</p><p>งานเริ่มนับจากวันที่โอน ถ้าเป็นงานเร่ง ช่วยกำหนดเดดไลน์ให้ชัดเจนด้วย</p></div>
-<div><h2>ค่าคิว</h2>
-<ul><li><span>งานเร่ง<small>เสร็จใน 1 วัน</small></span><span class="price">40</span></li><li><span>คิวนอก<small>สำหรับคนสั่งตอนปิดรับคิว</small></span><span class="price">30</span></li><li><span>ลัดคิว<small>ใช้เมื่อมีงานเร่งหลายคิวและคิวเยอะมาก ลัดได้ 1 คิวก่อนหน้า ราคาเพิ่มตามจำนวนการลัด และลัดคนที่ลัดไปก่อนแล้วไม่ได้</small></span><span class="price">20</span></li></ul></div>
+<section class="sec" id="tune" data-page="tune"><div class="in">
+<a class="back" href="#home">‹ หน้าแรก</a>
+<div class="sec-h" style="margin-top:18px"><span class="ico"><svg viewBox="0 0 24 24"><path d="M8 7h8M8 17h8"/><circle cx="5" cy="7" r="2"/><circle cx="19" cy="7" r="2"/><circle cx="5" cy="17" r="2"/><circle cx="19" cy="17" r="2"/></svg></span><div><h2>จูนแอดออนให้ใช้ด้วยกัน</h2></div></div>
+<div class="grid">
+<div class="card"><div class="eq" style="border-top:0"><i>A</i>+<i>B</i>=<i class="r">AB</i><span class="price" data-price="tune">30</span></div><small>นับเป็น 1 แอดออน</small>
+<div class="eq" style="margin-top:6px"><i>A</i>+<i>B</i>+<i>C</i>=<i class="r">ABC</i><span class="price" data-price="tune*2">60</span></div><small>นับเป็น 2 แอดออน</small></div>
+<div class="card"><h3>ไม่รับทำ</h3><div class="chips"><span>พลัง</span><span>สกิล</span><span>ปืน</span><span>เวทมนตร์</span><span>JSON UI</span></div></div>
+</div>
+</div></section>
+
+<section class="sec" id="queue" data-page="queue"><div class="in">
+<a class="back" href="#home">‹ หน้าแรก</a>
+<div class="sec-h" style="margin-top:18px"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><h2>คิวและเวลา</h2></div></div>
+<div class="grid">
+<div class="card"><h3>ระยะเวลาทำ</h3><p style="font-size:40px;font-weight:700;line-height:1.3">1–4 วัน</p><p class="soft" style="font-size:14px">นับจากวันที่โอน</p></div>
+<div class="card"><h3>ค่าคิว</h3><ul class="rows"><li><span>งานเร่ง<small>เสร็จใน 1 วัน</small></span><span class="price" data-price="rush">40</span></li><li><span>คิวนอก<small>สั่งตอนปิดคิว</small></span><span class="price" data-price="outq">30</span></li><li><span>ลัดคิว<small>ต่อ 1 คิว</small></span><span class="price" data-price="skip">20</span></li></ul></div>
+</div>
+</div></section>
+
+<section class="sec" id="calc" data-page="calc"><div class="in">
+<a class="back" href="#home">‹ หน้าแรก</a>
+<div class="sec-h" style="margin-top:18px"><span class="ico"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h0M12 12h0M16 12h0M8 16h0M12 16h0M16 16h0"/></svg></span><div><h2>คำนวณราคา</h2></div></div>
+<div class="calc">
+<div id="calcForm">
+<div class="seg" id="calcSeg" data-v="0" style="margin-bottom:12px"><span class="knob"></span><button type="button" aria-pressed="true" data-v="0">ใส่ช่องเกราะ</button><button type="button" aria-pressed="false" data-v="1">ไม่ใส่ช่องเกราะ</button></div>
+</div>
+<aside class="sum" aria-live="polite">
+<h3>สรุปราคา</h3>
+<ol id="sumList"></ol>
+<div class="total"><span class="soft">รวม</span><b><span id="total">0</span> <span style="font-size:15px;font-weight:500;color:var(--soft)">บาท</span></b></div>
+<p class="note" id="plusNote" hidden>+ = ราคาเริ่มต้น</p>
+<button class="btn" type="button" id="copyBtn">คัดลอกสรุปส่งแชท</button>
+<button class="btn ghost" type="button" id="resetBtn">ล้างทั้งหมด</button>
+</aside>
+</div>
 </div></section>
 </main>
+
+<div class="bar" id="bar"><div><small style="margin:0">รวม</small><b><span id="barTotal">0</span> บาท</b></div><a class="btn cta" href="#calc" style="display:inline-flex;align-items:center">ดูสรุป</a></div>
+<div class="toast" id="toast">คัดลอกแล้ว</div>
+<footer>เรทราคาแอดออน Sleepy · By SamSoSleepy</footer>
+
+<script src="js/prices.js"></script>
+<script src="js/app.js"></script>
 </body>
 </html>
