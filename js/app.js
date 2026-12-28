@@ -24,7 +24,9 @@ seg(document.getElementById('optSeg'),drawOpts);drawOpts(0);
 G.forEach(function(g){g.items.forEach(function(it){S[it.k]=it.on?1:0;});});
 function price(it){return cost(it.k,mode);}
 function ptxt(it){var p=price(it);return p===0?'ฟรี':p+(it.plus?'+':'');}
-function desc(it){if(it.need&&!S[it.need])return it.needText||'';var d=Array.isArray(it.d)?it.d[mode]:it.d;return d?fill(d,mode):'';}
+var NAME={};G.forEach(function(g){g.items.forEach(function(it){NAME[it.k]=it.t;});});
+function missing(it){return [it.parent,it.need].filter(function(k){return k&&!S[k];});} // สิ่งที่ต้องเลือกก่อน
+function desc(it){var w=missing(it);if(w.length)return 'ต้องเลือก '+w.map(function(k){return NAME[k];}).join(' และ ')+' ก่อน';var d=Array.isArray(it.d)?it.d[mode]:it.d;return d?fill(d,mode):'';}
 var calcPage=1; // หน้าคำนวณที่เปิดอยู่: 1=แอดออน · ออปชั่น 2=งานอื่น
 var form=document.getElementById('calcForm');
 function drawForm(){
@@ -33,12 +35,11 @@ function drawForm(){
   if(g.page&&g.page!==calcPage)return;
   h+='<div class="grp"><h3>'+esc(g.h)+'</h3>';
   g.items.forEach(function(it){
-   if(it.parent&&!S[it.parent])return;
    var d=desc(it),pr=ptxt(it);
    if(it.q){
     h+='<div class="it"><span class="nm"><span>'+esc(it.t)+'</span>'+(d?'<small>'+esc(d)+'</small>':'')+'</span><span class="pr">'+(it.k==='tune'?'':pr)+'</span><span class="step"><button type="button" data-k="'+it.k+'" data-d="-1" aria-label="ลด '+esc(it.t)+'"'+(S[it.k]<=0?' disabled':'')+'>−</button><output>'+S[it.k]+'</output><button type="button" data-k="'+it.k+'" data-d="1" aria-label="เพิ่ม '+esc(it.t)+'">+</button></span></div>';
    }else{
-    var off=it.need&&!S[it.need];
+    var off=missing(it).length>0;
     h+='<div class="it'+(it.parent?' sub':'')+(off?' off':'')+'"><input class="ck" type="checkbox" id="c_'+it.k+'" data-k="'+it.k+'"'+(S[it.k]?' checked':'')+(off?' disabled':'')+'><label class="nm" for="c_'+it.k+'"><span>'+esc(it.t)+'</span>'+(d?'<small>'+esc(d)+'</small>':'')+'</label><span class="pr"'+(pr==='ฟรี'?' style="color:var(--free)"':'')+'>'+pr+'</span></div>';
    }
   });
