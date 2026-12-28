@@ -17,7 +17,9 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;
 
 // ตารางออปชั่น (สลับใส่/ไม่ใส่ช่องเกราะ)
 var optList=document.getElementById('optList');
-function drawOpts(m){optList.innerHTML=OPTIONS.map(function(o){var p=cost(o.k,m),up=m===1&&p>cost(o.k,0);return '<li'+(o.sub?' class="sub"':'')+'><span>'+esc(o.t)+(o.isNew?'<span class="tag">ใหม่</span>':'')+(o.d?'<small>'+esc(fill(o.d,m))+'</small>':'')+'</span><span class="price'+(up?' up':'')+'">'+(p===0?'ฟรี':p)+'</span></li>';}).join('');}
+// ปุ่มดูตัวอย่าง: ขึ้นเฉพาะรายการที่มีคลิปใน PREVIEWS
+function view(k,t){return PREVIEWS[k]?'<button type="button" class="view" data-view="'+k+'" data-title="'+esc(t)+'" aria-label="ดูตัวอย่าง '+esc(t)+'"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5v9l7-4.5z"/></svg>ดูตัวอย่าง</button>':'';}
+function drawOpts(m){optList.innerHTML=OPTIONS.map(function(o){var p=cost(o.k,m),up=m===1&&p>cost(o.k,0);return '<li'+(o.sub?' class="sub"':'')+'><span>'+esc(o.t)+(o.isNew?'<span class="tag">ใหม่</span>':'')+(o.d?'<small>'+esc(fill(o.d,m))+'</small>':'')+view(o.k,o.t)+'</span><span class="price'+(up?' up':'')+'">'+(p===0?'ฟรี':p)+'</span></li>';}).join('');}
 seg(document.getElementById('optSeg'),drawOpts);drawOpts(0);
 
 // เครื่องคิดเลข
@@ -36,11 +38,11 @@ function drawForm(){
   h+='<div class="grp"><h3>'+esc(g.h)+'</h3>';
   g.items.forEach(function(it){
    var d=desc(it),pr=ptxt(it);
+   var off=missing(it).length>0;
    if(it.q){
-    h+='<div class="it"><span class="nm"><span>'+esc(it.t)+'</span>'+(d?'<small>'+esc(d)+'</small>':'')+'</span><span class="pr">'+(it.k==='tune'?'':pr)+'</span><span class="step"><button type="button" data-k="'+it.k+'" data-d="-1" aria-label="ลด '+esc(it.t)+'"'+(S[it.k]<=0?' disabled':'')+'>−</button><output>'+S[it.k]+'</output><button type="button" data-k="'+it.k+'" data-d="1" aria-label="เพิ่ม '+esc(it.t)+'">+</button></span></div>';
+    h+='<div class="it'+(off?' off':'')+'"><div class="nm"><span>'+esc(it.t)+'</span>'+(d?'<small>'+esc(d)+'</small>':'')+view(it.k,it.t)+'</div><span class="pr">'+(it.k==='tune'?'':pr)+'</span><span class="step"><button type="button" data-k="'+it.k+'" data-d="-1" aria-label="ลด '+esc(it.t)+'"'+(S[it.k]<=0?' disabled':'')+'>−</button><output>'+S[it.k]+'</output><button type="button" data-k="'+it.k+'" data-d="1" aria-label="เพิ่ม '+esc(it.t)+'"'+(off?' disabled':'')+'>+</button></span></div>';
    }else{
-    var off=missing(it).length>0;
-    h+='<div class="it'+(it.parent?' sub':'')+(off?' off':'')+'"><input class="ck" type="checkbox" id="c_'+it.k+'" data-k="'+it.k+'"'+(S[it.k]?' checked':'')+(off?' disabled':'')+'><label class="nm" for="c_'+it.k+'"><span>'+esc(it.t)+'</span>'+(d?'<small>'+esc(d)+'</small>':'')+'</label><span class="pr"'+(pr==='ฟรี'?' style="color:var(--free)"':'')+'>'+pr+'</span></div>';
+    h+='<div class="it'+(it.parent?' sub':'')+(off?' off':'')+'"><input class="ck" type="checkbox" id="c_'+it.k+'" data-k="'+it.k+'"'+(S[it.k]?' checked':'')+(off?' disabled':'')+'><div class="nm"><label for="c_'+it.k+'"><span>'+esc(it.t)+'</span>'+(d?'<small>'+esc(d)+'</small>':'')+'</label>'+view(it.k,it.t)+'</div><span class="pr"'+(pr==='ฟรี'?' style="color:var(--free)"':'')+'>'+pr+'</span></div>';
    }
   });
   h+='</div>';
@@ -84,6 +86,14 @@ document.getElementById('copyBtn').addEventListener('click',function(){
 });
 document.getElementById('resetBtn').addEventListener('click',function(){Object.keys(S).forEach(function(k){S[k]=0;});G.forEach(function(g){g.items.forEach(function(it){if(it.on)S[it.k]=1;});});drawForm();update();});
 
+// หน้าต่างคลิปตัวอย่าง (โหลดคลิปตอนกดดูเท่านั้น)
+var dlg=document.getElementById('preview'),vid=dlg.querySelector('video');
+document.addEventListener('click',function(e){var b=e.target.closest('[data-view]');if(!b)return;var f='media/'+PREVIEWS[b.dataset.view];
+ document.getElementById('pvTitle').textContent=b.dataset.title;vid.poster=f+'.jpg';vid.src=f+'.mp4';dlg.showModal();
+ var p=vid.play();if(p)p.catch(function(){});});
+dlg.addEventListener('click',function(e){if(e.target===dlg||e.target.closest('.close'))dlg.close();});
+dlg.addEventListener('close',function(){vid.pause();vid.removeAttribute('src');vid.load();});
+
 // หน้าแยกตามหมวด (#hash) · แถบยอดรวมล่างจอ (มือถือ) ซ่อนในหน้าคำนวณ
 var bar=document.getElementById('bar'),pages=[].slice.call(document.querySelectorAll('[data-page]')),links=[].slice.call(document.querySelectorAll('.tabs a'));
 function showCalc(n){calcPage=n;
@@ -92,7 +102,7 @@ function showCalc(n){calcPage=n;
  document.getElementById('calcSeg').hidden=n!==1;
  document.getElementById('pickNote').textContent=n===1?'แปลงโมเดล อนิเมชั่น Custom อาวุธ และจูน อยู่ที่ "งานอื่น" · ยอดรวมคิดรวมกันทั้งสองหน้า':'แปลงโมเดล · อนิเมชั่น · Custom · อาวุธ · จูน · ยอดรวมคิดรวมกันทั้งสองหน้า';
  drawForm();}
-function route(){var id=(location.hash||'#home').slice(1);if(id==='calc'||id==='calc-more'){showCalc(id==='calc'?1:2);id='calc';}if(!document.querySelector('[data-page="'+id+'"]'))id='home';
+function route(){if(dlg.open)dlg.close();var id=(location.hash||'#home').slice(1);if(id==='calc'||id==='calc-more'){showCalc(id==='calc'?1:2);id='calc';}if(!document.querySelector('[data-page="'+id+'"]'))id='home';
  pages.forEach(function(p){p.classList.toggle('show',p.dataset.page===id);});
  links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+id);});
  bar.classList.toggle('hide',id==='calc'||id==='home');window.scrollTo(0,0);}
