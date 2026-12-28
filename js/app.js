@@ -17,7 +17,7 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;
 
 // ตารางออปชั่น (สลับใส่/ไม่ใส่ช่องเกราะ)
 var optList=document.getElementById('optList');
-function drawOpts(m){optList.innerHTML=OPTIONS.map(function(o){var p=cost(o.k,m),up=m===1&&p>cost(o.k,0);return '<li><span>'+esc(o.t)+(o.isNew?'<span class="tag">ใหม่</span>':'')+(o.d?'<small>'+esc(fill(o.d,m))+'</small>':'')+'</span><span class="price'+(up?' up':'')+'">'+(p===0?'ฟรี':p)+'</span></li>';}).join('');}
+function drawOpts(m){optList.innerHTML=OPTIONS.map(function(o){var p=cost(o.k,m),up=m===1&&p>cost(o.k,0);return '<li'+(o.sub?' class="sub"':'')+'><span>'+esc(o.t)+(o.isNew?'<span class="tag">ใหม่</span>':'')+(o.d?'<small>'+esc(fill(o.d,m))+'</small>':'')+'</span><span class="price'+(up?' up':'')+'">'+(p===0?'ฟรี':p)+'</span></li>';}).join('');}
 seg(document.getElementById('optSeg'),drawOpts);drawOpts(0);
 
 // เครื่องคิดเลข
@@ -33,12 +33,13 @@ function drawForm(){
   if(g.page&&g.page!==calcPage)return;
   h+='<div class="grp"><h3>'+esc(g.h)+'</h3>';
   g.items.forEach(function(it){
+   if(it.parent&&!S[it.parent])return;
    var d=desc(it),pr=ptxt(it);
    if(it.q){
     h+='<div class="it"><span class="nm"><span>'+esc(it.t)+'</span>'+(d?'<small>'+esc(d)+'</small>':'')+'</span><span class="pr">'+(it.k==='tune'?'':pr)+'</span><span class="step"><button type="button" data-k="'+it.k+'" data-d="-1" aria-label="ลด '+esc(it.t)+'"'+(S[it.k]<=0?' disabled':'')+'>−</button><output>'+S[it.k]+'</output><button type="button" data-k="'+it.k+'" data-d="1" aria-label="เพิ่ม '+esc(it.t)+'">+</button></span></div>';
    }else{
     var off=it.need&&!S[it.need];
-    h+='<div class="it'+(off?' off':'')+'"><input class="ck" type="checkbox" id="c_'+it.k+'" data-k="'+it.k+'"'+(S[it.k]?' checked':'')+(off?' disabled':'')+'><label class="nm" for="c_'+it.k+'"><span>'+esc(it.t)+'</span>'+(d?'<small>'+esc(d)+'</small>':'')+'</label><span class="pr"'+(pr==='ฟรี'?' style="color:var(--free)"':'')+'>'+pr+'</span></div>';
+    h+='<div class="it'+(it.parent?' sub':'')+(off?' off':'')+'"><input class="ck" type="checkbox" id="c_'+it.k+'" data-k="'+it.k+'"'+(S[it.k]?' checked':'')+(off?' disabled':'')+'><label class="nm" for="c_'+it.k+'"><span>'+esc(it.t)+'</span>'+(d?'<small>'+esc(d)+'</small>':'')+'</label><span class="pr"'+(pr==='ฟรี'?' style="color:var(--free)"':'')+'>'+pr+'</span></div>';
    }
   });
   h+='</div>';
@@ -47,7 +48,7 @@ function drawForm(){
  form.insertAdjacentHTML('beforeend',h);
 }
 form.addEventListener('change',function(e){var k=e.target.dataset.k;if(!k)return;S[k]=e.target.checked?1:0;
- var dep=[];G.forEach(function(g){g.items.forEach(function(it){if(it.need===k)dep.push(it.k);});});
+ var dep=[];G.forEach(function(g){g.items.forEach(function(it){if(it.need===k||it.parent===k)dep.push(it.k);});});
  if(dep.length){if(!S[k])dep.forEach(function(d){S[d]=0;});drawForm();document.getElementById('c_'+k).focus({preventScroll:true});}
  update();});
 form.addEventListener('click',function(e){var b=e.target.closest('button[data-k]');if(!b)return;var k=b.dataset.k;S[k]=Math.max(0,S[k]+(+b.dataset.d));drawForm();update();});

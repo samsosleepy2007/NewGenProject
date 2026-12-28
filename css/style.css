@@ -80,6 +80,13 @@ small{display:block;color:var(--soft);font-size:13px;line-height:1.5}
 .seg a{position:relative;z-index:1;display:grid;place-items:center;height:40px;color:var(--soft);font-size:14px;font-weight:600;text-decoration:none;transition:color .2s}
 .seg a[aria-current=page]{color:#09090b}
 
+/* ป้าย "ใหม่" เขียวเรืองแสง */
+.neon{display:inline-block;margin-left:6px;padding:0 7px;border-radius:999px;background:#09090b;color:#4ade80;font-size:12px;font-weight:700;line-height:20px;text-shadow:0 0 6px #22c55e,0 0 14px #22c55e;box-shadow:0 0 10px rgba(34,197,94,.45)}
+@media(max-width:400px){.seg button{padding-inline:2px;font-size:13px}.neon{margin-left:4px;padding:0 5px;font-size:11px}}
+
+/* ตัวเลือกย่อย */
+.rows li.sub,.it.sub{margin-left:12px;padding-left:20px;border-left:2px solid var(--line2)}
+
 /* calculator */
 .pick-note{font-size:14px;margin:10px 0 16px}
 [hidden]{display:none!important}
