@@ -77,7 +77,12 @@ small{display:block;color:var(--soft);font-size:13px;line-height:1.5}
 .seg button{position:relative;z-index:1;height:40px;border:0;background:transparent;color:var(--soft);font-size:14px;font-weight:600}
 .seg button[aria-pressed=true]{color:#09090b}
 
+.seg a{position:relative;z-index:1;display:grid;place-items:center;height:40px;color:var(--soft);font-size:14px;font-weight:600;text-decoration:none;transition:color .2s}
+.seg a[aria-current=page]{color:#09090b}
+
 /* calculator */
+.pick-note{font-size:14px;margin:10px 0 16px}
+[hidden]{display:none!important}
 .calc{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}
 .grp{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:6px 16px 10px;margin-bottom:12px}
 .grp>h3{padding:12px 0 6px;color:var(--soft);font-size:13px;font-weight:600;letter-spacing:.02em}

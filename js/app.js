@@ -25,10 +25,12 @@ G.forEach(function(g){g.items.forEach(function(it){S[it.k]=it.on?1:0;});});
 function price(it){return cost(it.k,mode);}
 function ptxt(it){var p=price(it);return p===0?'ฟรี':p+(it.plus?'+':'');}
 function desc(it){if(it.need&&!S[it.need])return it.needText||'';var d=Array.isArray(it.d)?it.d[mode]:it.d;return d?fill(d,mode):'';}
+var calcPage=1; // หน้าคำนวณที่เปิดอยู่: 1=แอดออน · ออปชั่น 2=งานอื่น
 var form=document.getElementById('calcForm');
 function drawForm(){
  var h='';
  G.forEach(function(g){
+  if(g.page&&g.page!==calcPage)return;
   h+='<div class="grp"><h3>'+esc(g.h)+'</h3>';
   g.items.forEach(function(it){
    var d=desc(it),pr=ptxt(it);
@@ -82,7 +84,13 @@ document.getElementById('resetBtn').addEventListener('click',function(){Object.k
 
 // หน้าแยกตามหมวด (#hash) · แถบยอดรวมล่างจอ (มือถือ) ซ่อนในหน้าคำนวณ
 var bar=document.getElementById('bar'),pages=[].slice.call(document.querySelectorAll('[data-page]')),links=[].slice.call(document.querySelectorAll('.tabs a'));
-function route(){var id=(location.hash||'#home').slice(1);if(!document.querySelector('[data-page="'+id+'"]'))id='home';
+function showCalc(n){calcPage=n;
+ var pick=document.getElementById('calcPick');pick.dataset.v=n-1;
+ [].slice.call(pick.querySelectorAll('a')).forEach(function(a,i){if(i===n-1)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+ document.getElementById('calcSeg').hidden=n!==1;
+ document.getElementById('pickNote').textContent=n===1?'แปลงโมเดล อนิเมชั่น Custom อาวุธ และจูน อยู่ที่ "งานอื่น" · ยอดรวมคิดรวมกันทั้งสองหน้า':'แปลงโมเดล · อนิเมชั่น · Custom · อาวุธ · จูน · ยอดรวมคิดรวมกันทั้งสองหน้า';
+ drawForm();}
+function route(){var id=(location.hash||'#home').slice(1);if(id==='calc'||id==='calc-more'){showCalc(id==='calc'?1:2);id='calc';}if(!document.querySelector('[data-page="'+id+'"]'))id='home';
  pages.forEach(function(p){p.classList.toggle('show',p.dataset.page===id);});
  links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+id);});
  bar.classList.toggle('hide',id==='calc'||id==='home');window.scrollTo(0,0);}
